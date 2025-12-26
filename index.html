@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大揚策略投資 Da Yang Strategy Investment</title>
+
+    <!-- Google Fonts: Inter (English) & Noto Sans TC (Traditional Chinese) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- GSAP for Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            900: '#00435a', // Darker shade (Main Text/BG)
+                            800: '#00527f', // Lighter shade (Accents/Secondary BG)
+                        },
+                        tech: {
+                            500: '#3B82F6', // Solid Blue for Tech accents
+                        },
+                        surface: {
+                            50: '#F8FAFC', // Very light grey
+                            100: '#F1F5F9',
+                        }
+                    },
+                    borderRadius: {
+                        '4xl': '2.5rem',
+                    },
+                    boxShadow: {
+                        'soft': '0 20px 40px -15px rgba(0, 67, 90, 0.08)', // Updated shadow color to match new navy
+                        'hover': '0 30px 60px -15px rgba(0, 67, 90, 0.15)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+            background-color: #F8FAFC;
+            color: #00435a;
+            /* Updated default text color */
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #9ca3af;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6b7280;
+        }
+
+        .text-balance {
+            text-wrap: balance;
+        }
+
+        /* Utility for hiding elements before scroll animation */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(40px);
+        }
+    </style>
+</head>
+
+<body class="antialiased selection:bg-navy-900 selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 transition-all duration-300 py-6 px-6 md:px-12" id="navbar">
+        <div class="max-w-7xl mx-auto">
+            <div
+                class="bg-white/80 backdrop-blur-xl border border-white/20 shadow-soft rounded-full px-8 py-4 flex justify-between items-center">
+                <!-- Logo -->
+                <a href="#" class="text-2xl font-bold tracking-tight text-navy-900 flex items-center gap-2">
+                    <div class="w-8 h-8 bg-navy-900 rounded-lg flex items-center justify-center text-white">
+                        <i data-lucide="compass" class="w-5 h-5"></i>
+                    </div>
+                    <span>Da Yang<span class="text-gray-400 font-light ml-2 text-lg">Strategy</span></span>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600">
+                    <a href="#about" class="hover:text-navy-900 transition-colors">關於大揚 About</a>
+                    <a href="#expertise" class="hover:text-navy-900 transition-colors">專業服務 Expertise</a>
+                    <a href="#insights" class="hover:text-navy-900 transition-colors">趨勢觀點 Insights</a>
+                    <a href="#contact"
+                        class="bg-navy-900 text-white px-6 py-2.5 rounded-full hover:bg-navy-800 transition-colors">
+                        Contact Us
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden text-navy-900">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-40 pb-20 md:pt-52 md:pb-32 px-6 overflow-hidden">
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="max-w-4xl">
+                <div
+                    class="reveal-up inline-block mb-6 px-4 py-1.5 rounded-full bg-slate-200/50 border border-slate-200 text-navy-900 text-sm font-semibold tracking-wide">
+                    Da Yang Strategy Investment
+                </div>
+
+                <h1 class="reveal-up text-6xl md:text-8xl font-bold tracking-tighter text-navy-900 leading-[1.1] mb-8">
+                    Sail Your <br>
+                    <span class="text-gray-400">Success.</span>
+                </h1>
+
+                <p
+                    class="reveal-up text-xl md:text-2xl text-gray-600 leading-relaxed max-w-2xl mb-12 text-balance font-light">
+                    在變動的市場中，以洞察為羅盤、以策略為風帆，<br>
+                    陪伴企業穩健前行，走向更寬廣的未來。
+                </p>
+
+                <div class="reveal-up grid md:grid-cols-2 gap-12 items-start border-t border-gray-200 pt-12">
+                    <div>
+                        <h3 class="text-lg font-bold mb-4">Who We Are</h3>
+                        <p class="text-gray-600 leading-relaxed mb-8">
+                            大揚策略投資，誕生於全球快速變動的時代。我們專注於洞察趨勢、整合策略與投資思維，協助企業在不確定之中，做出更穩健、可長可久的決策。
+                        </p>
+                        <a href="#contact"
+                            class="group inline-flex items-center gap-2 text-navy-900 font-semibold border-b border-navy-900 pb-0.5 hover:opacity-70 transition-opacity">
+                            與我們聊聊未來方向 <i data-lucide="arrow-right"
+                                class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                    </div>
+                    <!-- Abstract Visual Element via Code/CSS -->
+                    <div class="hidden md:block relative h-full min-h-[100px]">
+                        <div class="absolute right-0 top-0 w-32 h-32 bg-navy-900 rounded-full opacity-5"></div>
+                        <div class="absolute right-20 top-10 w-16 h-16 bg-tech-500 rounded-full opacity-10"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Subtle Background Decoration -->
+        <div
+            class="absolute top-0 right-0 -z-10 w-[40rem] h-[40rem] bg-slate-200 rounded-full blur-3xl opacity-30 translate-x-1/2 -translate-y-1/2">
+        </div>
+    </section>
+
+    <!-- Core Values Section -->
+    <section class="py-24 px-6 bg-white rounded-t-4xl shadow-[0_-20px_40px_-15px_rgba(0,0,0,0.02)]">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div
+                    class="reveal-up group p-10 bg-surface-50 rounded-3xl hover:bg-navy-900 transition-all duration-500 hover:shadow-hover cursor-default relative overflow-hidden">
+                    <div class="relative z-10">
+                        <div
+                            class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center mb-8 shadow-sm group-hover:bg-white/10 group-hover:text-white transition-colors">
+                            <i data-lucide="telescope" class="w-6 h-6 text-navy-900 group-hover:text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2 group-hover:text-white transition-colors">洞察趨勢</h3>
+                        <span
+                            class="text-xs font-bold tracking-widest uppercase text-gray-400 mb-4 block group-hover:text-gray-500">Insight</span>
+                        <p class="text-gray-600 leading-relaxed group-hover:text-gray-300 transition-colors">
+                            精準分析市場變化，理解結構性機會，而非追逐短期風口。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="reveal-up group p-10 bg-surface-50 rounded-3xl hover:bg-navy-900 transition-all duration-500 hover:shadow-hover cursor-default relative overflow-hidden"
+                    style="transition-delay: 0.1s">
+                    <div class="relative z-10">
+                        <div
+                            class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center mb-8 shadow-sm group-hover:bg-white/10 group-hover:text-white transition-colors">
+                            <i data-lucide="layers" class="w-6 h-6 text-navy-900 group-hover:text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2 group-hover:text-white transition-colors">專業策略</h3>
+                        <span
+                            class="text-xs font-bold tracking-widest uppercase text-gray-400 mb-4 block group-hover:text-gray-500">Expertise</span>
+                        <p class="text-gray-600 leading-relaxed group-hover:text-gray-300 transition-colors">
+                            結合金融、策略與實務經驗，提供可落地、可執行的方案。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="reveal-up group p-10 bg-surface-50 rounded-3xl hover:bg-navy-900 transition-all duration-500 hover:shadow-hover cursor-default relative overflow-hidden"
+                    style="transition-delay: 0.2s">
+                    <div class="relative z-10">
+                        <div
+                            class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center mb-8 shadow-sm group-hover:bg-white/10 group-hover:text-white transition-colors">
+                            <i data-lucide="anchor" class="w-6 h-6 text-navy-900 group-hover:text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2 group-hover:text-white transition-colors">長期夥伴</h3>
+                        <span
+                            class="text-xs font-bold tracking-widest uppercase text-gray-400 mb-4 block group-hover:text-gray-500">Partnership</span>
+                        <p class="text-gray-600 leading-relaxed group-hover:text-gray-300 transition-colors">
+                            我們相信真正的價值，來自長期同行與共創雙贏。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Summary (High Contrast) -->
+    <section class="py-32 px-6 bg-navy-900 text-white rounded-3xl mx-4 md:mx-6 mb-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-12 gap-16 items-center">
+                <div class="md:col-span-7">
+                    <span
+                        class="reveal-up inline-block text-tech-500 font-bold tracking-widest uppercase text-sm mb-6">Our
+                        Services</span>
+                    <h2 class="reveal-up text-5xl md:text-7xl font-bold mb-8 leading-tight">
+                        策略與投資，<br>
+                        為長期而生。
+                    </h2>
+                    <p class="reveal-up text-xl text-gray-400 leading-relaxed mb-12 max-w-xl">
+                        我們不只回答「現在該做什麼」，<br>
+                        更陪伴企業思考「未來要成為什麼樣的組織」。
+                    </p>
+                    <a href="#expertise"
+                        class="reveal-up inline-flex items-center gap-3 bg-white text-navy-900 px-8 py-4 rounded-full font-semibold hover:bg-gray-100 transition-colors">
+                        深入了解我們的專業服務 <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </a>
+                </div>
+                <div class="md:col-span-5 relative">
+                    <!-- Logo Image -->
+                    <div class="reveal-up flex items-center justify-center p-8">
+                        <img src="images/dayang_logo.png" alt="Da Yang Strategy Logo"
+                            class="w-full h-auto object-contain drop-shadow-2xl">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="py-32 px-6 bg-surface-50">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-20">
+
+                <!-- Story -->
+                <div class="reveal-up">
+                    <span class="text-navy-900 font-bold tracking-widest uppercase text-sm mb-6 block">About Da
+                        Yang</span>
+                    <h2 class="text-4xl font-bold text-navy-900 mb-8">品牌故事與願景</h2>
+
+                    <div class="prose prose-lg text-gray-600">
+                        <p class="mb-6 font-medium text-navy-900 text-xl">
+                            「大揚」，取自《大風起兮雲飛揚》。
+                        </p>
+                        <p class="mb-6">
+                            象徵在風雲變幻的時代中，以洞察與信心引領前行。我們相信，唯有結合策略與創新，企業才能在不確定的浪潮中，穩健前進。
+                        </p>
+                        <p class="mb-6 border-l-4 border-navy-900 pl-6 italic">
+                            如同航海者於巨浪中掌舵，大揚以策略為羅盤，以創新為風帆，陪伴企業穿越市場的波濤。
+                        </p>
+
+                        <div class="mt-12 bg-white p-8 rounded-3xl shadow-sm">
+                            <h4 class="text-navy-900 font-bold mb-4">品牌價值與方法論</h4>
+                            <ul class="space-y-4">
+                                <li class="flex items-start gap-3">
+                                    <div class="w-2 h-2 mt-2.5 rounded-full bg-tech-500"></div>
+                                    <div><strong class="text-navy-900">前瞻視野：</strong>在浪潮未起之前，看見方向</div>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <div class="w-2 h-2 mt-2.5 rounded-full bg-tech-500"></div>
+                                    <div><strong class="text-navy-900">創新勇氣：</strong>突破既有框架，開啟新可能</div>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <div class="w-2 h-2 mt-2.5 rounded-full bg-tech-500"></div>
+                                    <div><strong class="text-navy-900">穩健控管：</strong>以風險為盾，以長期價值為舵</div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Info (Sticky) -->
+                <div class="relative">
+                    <div class="sticky top-32 reveal-up" style="transition-delay: 0.2s">
+                        <div class="bg-navy-900 text-white p-12 rounded-4xl relative overflow-hidden">
+                            <!-- Decor -->
+                            <div class="absolute -top-10 -right-10 w-40 h-40 bg-white/5 rounded-full blur-2xl"></div>
+
+                            <h3 class="text-3xl font-bold mb-6">我們的團隊</h3>
+                            <p class="text-gray-300 leading-relaxed mb-8 text-lg">
+                                我們來自策略、金融與實務現場。理解數據，也理解企業真正面臨的抉擇。
+                            </p>
+                            <p class="text-white font-medium text-xl leading-relaxed">
+                                「比起短暫的成果，我們更在乎是否走在對的方向上。」
+                            </p>
+
+                            <div class="mt-12 pt-8 border-t border-white/10 flex gap-4">
+                                <span class="px-4 py-2 rounded-full bg-white/10 text-sm">Strategy</span>
+                                <span class="px-4 py-2 rounded-full bg-white/10 text-sm">Finance</span>
+                                <span class="px-4 py-2 rounded-full bg-white/10 text-sm">Execution</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Expertise Section -->
+    <section id="expertise" class="py-32 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20 reveal-up">
+                <span class="text-gray-400 font-bold tracking-widest uppercase text-sm mb-4 block">Our Expertise</span>
+                <h2 class="text-4xl md:text-5xl font-bold text-navy-900">專業服務領域</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Service 1 -->
+                <div
+                    class="reveal-up p-12 bg-white border border-gray-100 rounded-4xl shadow-soft hover:shadow-hover transition-all duration-300">
+                    <div class="w-16 h-16 bg-surface-50 rounded-2xl flex items-center justify-center mb-8">
+                        <i data-lucide="compass" class="w-8 h-8 text-navy-900"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold text-navy-900 mb-2">策略顧問服務</h3>
+                    <p class="text-sm text-gray-400 font-semibold uppercase tracking-wide mb-6">從洞察到行動的策略夥伴</p>
+                    <p class="text-gray-600 leading-relaxed mb-8">
+                        我們協助企業釐清定位、看懂趨勢、制定可執行的策略路徑，讓每一個決策，都建立在清楚的邏輯與脈絡之上。
+                    </p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="reveal-up p-12 bg-white border border-gray-100 rounded-4xl shadow-soft hover:shadow-hover transition-all duration-300"
+                    style="transition-delay: 0.1s">
+                    <div class="w-16 h-16 bg-surface-50 rounded-2xl flex items-center justify-center mb-8">
+                        <i data-lucide="trending-up" class="w-8 h-8 text-navy-900"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold text-navy-900 mb-2">投資與成長解決方案</h3>
+                    <p class="text-sm text-gray-400 font-semibold uppercase tracking-wide mb-6">為長期價值而設計的投資思維</p>
+                    <p class="text-gray-600 leading-relaxed mb-8">
+                        我們重視風險控管，也重視成長潛力，不追逐短期波動，而是陪伴企業打造能持續前行的商業模式。
+                    </p>
+                </div>
+            </div>
+
+            <!-- Workflow Process -->
+            <div class="mt-24 reveal-up">
+                <div class="bg-surface-50 rounded-3xl p-12 md:p-16">
+                    <h4 class="text-xl font-bold text-navy-900 mb-12 text-center">合作流程：Understanding to Action</h4>
+                    <div class="grid md:grid-cols-3 gap-8 relative">
+                        <!-- Connecting Line (Desktop) -->
+                        <div class="hidden md:block absolute top-12 left-0 w-full h-0.5 bg-gray-200 -z-10"></div>
+
+                        <div class="text-center bg-surface-50">
+                            <div
+                                class="w-24 h-24 mx-auto bg-white rounded-full flex items-center justify-center shadow-sm mb-6 border-4 border-surface-50">
+                                <span class="text-2xl font-bold text-navy-900">01</span>
+                            </div>
+                            <h5 class="text-lg font-bold mb-2">理解</h5>
+                            <p class="text-gray-500 text-sm">深入理解企業需求</p>
+                        </div>
+                        <div class="text-center bg-surface-50">
+                            <div
+                                class="w-24 h-24 mx-auto bg-white rounded-full flex items-center justify-center shadow-sm mb-6 border-4 border-surface-50">
+                                <span class="text-2xl font-bold text-navy-900">02</span>
+                            </div>
+                            <h5 class="text-lg font-bold mb-2">共創</h5>
+                            <p class="text-gray-500 text-sm">與團隊共同設計策略</p>
+                        </div>
+                        <div class="text-center bg-surface-50">
+                            <div
+                                class="w-24 h-24 mx-auto bg-white rounded-full flex items-center justify-center shadow-sm mb-6 border-4 border-surface-50">
+                                <span class="text-2xl font-bold text-navy-900">03</span>
+                            </div>
+                            <h5 class="text-lg font-bold mb-2">陪伴</h5>
+                            <p class="text-gray-500 text-sm">執行過程中持續調整</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Insights Section -->
+    <section id="insights" class="py-32 px-6 bg-navy-900 text-white rounded-t-[3rem]">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+                <div class="reveal-up">
+                    <span class="text-tech-500 font-bold tracking-widest uppercase text-sm mb-4 block">Insights</span>
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6">趨勢觀點</h2>
+                    <p class="text-gray-400 max-w-lg text-lg">
+                        市場不缺資訊，缺的是判斷。我們在這裡，分享對投資、策略與市場的長期觀察。
+                    </p>
+                </div>
+                <div class="reveal-up">
+                    <a href="#"
+                        class="inline-flex items-center gap-2 text-white border-b border-white/30 pb-1 hover:border-white transition-colors">
+                        閱讀更多文章 <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Insights Grid -->
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Article 1 -->
+                <article class="reveal-up group cursor-pointer">
+                    <div class="aspect-[4/3] bg-navy-800 rounded-3xl mb-6 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-white/5 group-hover:bg-white/10 transition-colors"></div>
+                        <div class="absolute bottom-6 left-6">
+                            <span
+                                class="bg-white text-navy-900 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">投資觀點</span>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 group-hover:text-tech-500 transition-colors">資本、市場與價值的交會</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                        我們如何看待這個趨勢？背後的結構、數據與影響。對企業與決策者的實際意義。
+                    </p>
+                    <span class="text-sm text-gray-500">2023.10.24</span>
+                </article>
+
+                <!-- Article 2 -->
+                <article class="reveal-up group cursor-pointer" style="transition-delay: 0.1s">
+                    <div class="aspect-[4/3] bg-navy-800 rounded-3xl mb-6 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-white/5 group-hover:bg-white/10 transition-colors"></div>
+                        <div class="absolute bottom-6 left-6">
+                            <span
+                                class="bg-white text-navy-900 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">策略思考</span>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 group-hover:text-tech-500 transition-colors">企業定位與成長路徑</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                        分析背後的結構、數據與影響。探討如何讓決策建立在脈絡與判斷之上。
+                    </p>
+                    <span class="text-sm text-gray-500">2023.10.18</span>
+                </article>
+
+                <!-- Article 3 -->
+                <article class="reveal-up group cursor-pointer" style="transition-delay: 0.2s">
+                    <div class="aspect-[4/3] bg-navy-800 rounded-3xl mb-6 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-white/5 group-hover:bg-white/10 transition-colors"></div>
+                        <div class="absolute bottom-6 left-6">
+                            <span
+                                class="bg-white text-navy-900 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">市場洞察</span>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 group-hover:text-tech-500 transition-colors">結構變化與趨勢脈絡</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                        來自市場第一線的觀察與思考。理解結構性機會，而非追逐短期風口。
+                    </p>
+                    <span class="text-sm text-gray-500">2023.10.05</span>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-32 px-6 bg-surface-50">
+        <div class="max-w-5xl mx-auto">
+            <div class="bg-white rounded-[3rem] p-8 md:p-16 shadow-soft reveal-up">
+                <div class="grid md:grid-cols-2 gap-16">
+                    <div>
+                        <span class="text-navy-900 font-bold tracking-widest uppercase text-sm mb-4 block">Contact
+                            Us</span>
+                        <h2 class="text-4xl font-bold text-navy-900 mb-6">諮詢邀請</h2>
+                        <p class="text-gray-600 leading-relaxed mb-8">
+                            如果你正在思考下一步該如何前行，<br>
+                            我們很樂意成為你討論策略的對象。<br>
+                            請留下你的需求，我們會與你聯繫。
+                        </p>
+
+                        <div class="mt-12 space-y-2">
+                            <h4 class="font-bold text-navy-900">大揚策略投資顧問有限公司</h4>
+                            <p class="text-gray-500 text-sm font-medium">Strategy Investment Consulting Co., Ltd.</p>
+                            <p class="text-gray-500 text-sm pt-4">Taipei, Taiwan</p>
+                        </div>
+                    </div>
+
+                    <!-- Form -->
+                    <form class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-bold text-navy-900 mb-2">姓名 Name</label>
+                            <input type="text"
+                                class="w-full bg-surface-50 border border-gray-200 rounded-2xl px-6 py-4 outline-none focus:ring-2 focus:ring-navy-900/20 focus:border-navy-900 transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-navy-900 mb-2">Email</label>
+                            <input type="email"
+                                class="w-full bg-surface-50 border border-gray-200 rounded-2xl px-6 py-4 outline-none focus:ring-2 focus:ring-navy-900/20 focus:border-navy-900 transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-navy-900 mb-2">需求簡述 Inquiry</label>
+                            <textarea rows="4"
+                                class="w-full bg-surface-50 border border-gray-200 rounded-2xl px-6 py-4 outline-none focus:ring-2 focus:ring-navy-900/20 focus:border-navy-900 transition-all"></textarea>
+                        </div>
+                        <button type="button"
+                            class="w-full bg-navy-900 text-white font-bold py-5 rounded-2xl hover:bg-navy-800 transition-colors shadow-lg shadow-navy-900/20 flex items-center justify-center gap-2">
+                            發送訊息 Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-surface-50 pt-0 pb-12 px-6">
+        <div
+            class="max-w-7xl mx-auto border-t border-gray-200 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
+            <p>&copy; 2023 Da Yang Strategy Investment. All rights reserved.</p>
+            <div class="flex gap-6 mt-4 md:mt-0">
+                <a href="#" class="hover:text-navy-900">Privacy Policy</a>
+                <a href="#" class="hover:text-navy-900">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Init Icons & Animations -->
+    <script>
+        lucide.createIcons();
+
+        // GSAP Animations
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Navbar Scroll Effect
+        window.addEventListener("scroll", () => {
+            const nav = document.getElementById("navbar");
+            if (window.scrollY > 50) {
+                nav.classList.add("py-2");
+                nav.classList.remove("py-6");
+            } else {
+                nav.classList.add("py-6");
+                nav.classList.remove("py-2");
+            }
+        });
+
+        // Reveal Up Animation Loop
+        const revealElements = document.querySelectorAll(".reveal-up");
+
+        revealElements.forEach((element) => {
+            gsap.to(element, {
+                scrollTrigger: {
+                    trigger: element,
+                    start: "top 85%",
+                    toggleActions: "play none none reverse"
+                },
+                y: 0,
+                opacity: 1,
+                duration: 0.8,
+                ease: "power3.out"
+            });
+        });
+
+    </script>
+</body>
+
+</html>
